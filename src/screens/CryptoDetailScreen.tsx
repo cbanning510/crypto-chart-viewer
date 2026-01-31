@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -6,15 +6,15 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-} from 'react-native';
-import { useRoute, RouteProp } from '@react-navigation/native';
-import { useCryptoStore } from '../store/useCryptoStore';
-import { useAlertStore } from '../store/useAlertStore';
-import { ChartView } from '../components/ChartView';
-import { PriceDisplay } from '../components/PriceDisplay';
-import { SetAlertModal } from '../components/SetAlertModal';
-import { AlertItem } from '../components/AlertItem';
-import { Ionicons } from '@expo/vector-icons';
+} from "react-native";
+import { useRoute, RouteProp } from "@react-navigation/native";
+import { useCryptoStore } from "../store/useCryptoStore";
+import { useAlertStore } from "../store/useAlertStore";
+import { ChartView } from "../components/ChartView";
+import { PriceDisplay } from "../components/PriceDisplay";
+import { SetAlertModal } from "../components/SetAlertModal";
+import { AlertItem } from "../components/AlertItem";
+import { Ionicons } from "@expo/vector-icons";
 
 type RouteParams = {
   CryptoDetail: {
@@ -23,17 +23,17 @@ type RouteParams = {
 };
 
 export const CryptoDetailScreen: React.FC = () => {
-  const route = useRoute<RouteProp<RouteParams, 'CryptoDetail'>>();
+  const route = useRoute<RouteProp<RouteParams, "CryptoDetail">>();
   const { cryptoId } = route.params;
-  
+
   const prices = useCryptoStore((state) => state.prices);
   const fetchPrices = useCryptoStore((state) => state.fetchPrices);
   const isLoading = useCryptoStore((state) => state.isLoading);
-  
+
   const getActiveAlertForCrypto = useAlertStore(
-    (state) => state.getActiveAlertForCrypto
+    (state) => state.getActiveAlertForCrypto,
   );
-  
+
   const [modalVisible, setModalVisible] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -84,12 +84,8 @@ export const CryptoDetailScreen: React.FC = () => {
         <View className="p-4">
           {/* Header */}
           <View className="mb-6">
-            <Text className="text-gray-400 text-sm mb-1">
-              {crypto.symbol}
-            </Text>
-            <Text className="text-white text-3xl font-bold">
-              {crypto.name}
-            </Text>
+            <Text className="text-gray-400 text-sm mb-1">{crypto.symbol}</Text>
+            <Text className="text-white text-3xl font-bold">{crypto.name}</Text>
           </View>
 
           {/* Price Display */}
@@ -108,16 +104,22 @@ export const CryptoDetailScreen: React.FC = () => {
             </View>
           )}
 
-          {/* Set Alert Button */}
           <TouchableOpacity
             onPress={() => setModalVisible(true)}
-            className="mt-4 bg-blue-600 p-4 rounded-lg flex-row items-center justify-center"
+            activeOpacity={0.9}
+            className="mt-6 bg-blue-600 rounded-xl py-4 px-5 flex-row items-center justify-center w-full"
           >
-            <Ionicons name="notifications-outline" size={20} color="#fff" />
-            <Text className="text-white font-semibold ml-2">
-              {activeAlert ? 'Update Price Alert' : 'Set Price Alert'}
+            <Ionicons name="notifications-outline" size={24} color="white" />
+            <Text className="text-white text-lg font-semibold ml-3">
+              {activeAlert ? "Update Price Alert" : "Set Price Alert"}
             </Text>
           </TouchableOpacity>
+
+          {activeAlert && (
+            <Text className="text-blue-300 text-sm mt-2 text-center">
+              Active alert set – tap to update
+            </Text>
+          )}
 
           {/* Info Section */}
           <View className="mt-6 bg-gray-800 rounded-lg p-4">

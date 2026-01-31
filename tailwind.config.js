@@ -6,4 +6,13 @@ module.exports = {
     extend: {},
   },
   plugins: [],
+  safelist: [
+    "bg-blue-600",
+    "bg-gray-800",
+    "border-blue-400",
+    "border-gray-700",
+    "border-2",
+    "shadow-md",
+    "shadow-blue-500/30",
+  ],
 };
