@@ -9,7 +9,6 @@ import {
   Platform,
   Alert as RNAlert,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 import { Alert } from "../types";
 import { useAlertStore } from "../store/useAlertStore";
 import { formatPrice } from "../utils/formatters";

@@ -9,14 +9,13 @@ import { CRYPTO_IDS } from "../utils/constants";
 
 const BASE_URL = "https://api.coingecko.com/api/v3";
 
-// Free tier API client
 const api = axios.create({
   baseURL: BASE_URL,
   timeout: 10000,
 });
 
 const MAX_RETRIES = 3;
-const RETRY_DELAY = 2000; // 2 seconds
+const RETRY_DELAY = 2000;
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -51,7 +50,6 @@ export const fetchCryptoPrices = async (
   } catch (error: any) {
     console.error("Error fetching crypto prices:", error);
 
-    // Handle rate limiting with exponential backoff
     if (error.response?.status === 429 && retryCount < MAX_RETRIES) {
       const backoffDelay = RETRY_DELAY * Math.pow(2, retryCount);
       console.log(
@@ -61,7 +59,6 @@ export const fetchCryptoPrices = async (
       return fetchCryptoPrices(retryCount + 1);
     }
 
-    // Handle network errors with retry
     if (error.code === "ECONNABORTED" || error.code === "ERR_NETWORK") {
       if (retryCount < MAX_RETRIES) {
         console.log(

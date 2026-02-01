@@ -52,7 +52,6 @@ export const AlertsScreen: React.FC = () => {
 
   return (
     <View className="flex-1 bg-gray-900">
-      {/* Header */}
       <View className="p-4 border-b border-gray-800">
         <View className="flex-row items-center justify-between">
           <View>
@@ -76,7 +75,6 @@ export const AlertsScreen: React.FC = () => {
         </View>
       </View>
 
-      {/* Alerts List */}
       {triggeredAlerts.length === 0 ? (
         <View className="flex-1 items-center justify-center p-8">
           <Ionicons

@@ -53,7 +53,6 @@ export const useAlertStore = create<AlertStore>((set, get) => ({
 
     const { alerts } = get();
 
-    // Remove any existing alert for this crypto
     const filteredAlerts = alerts.filter(
       (a) => a.cryptoId !== alertData.cryptoId,
     );
@@ -118,10 +117,8 @@ export const useAlertStore = create<AlertStore>((set, get) => ({
       currentPrice,
     };
 
-    // Remove from active alerts
     const updatedAlerts = alerts.filter((a) => a.id !== alertId);
 
-    // Add to triggered alerts
     const updatedTriggeredAlerts = [triggeredAlert, ...triggeredAlerts];
 
     set({

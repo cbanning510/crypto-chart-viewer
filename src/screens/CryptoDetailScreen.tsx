@@ -88,7 +88,6 @@ export const CryptoDetailScreen: React.FC = () => {
         }
       >
         <View className="p-4">
-          {/* Header */}
           <View className="mb-6">
             <Text className="text-gray-400 text-sm mb-1">
               {cryptoInfo.symbol}
@@ -98,15 +97,12 @@ export const CryptoDetailScreen: React.FC = () => {
             </Text>
           </View>
 
-          {/* Price Display */}
           <PriceDisplay crypto={crypto} />
 
-          {/* Chart */}
           <View className="mt-4">
             <ChartView cryptoId={cryptoId} days={7} />
           </View>
 
-          {/* Active Alert */}
           {activeAlert && (
             <View className="mt-4">
               <Text className="text-gray-400 text-sm mb-2">Active Alert</Text>
@@ -131,7 +127,6 @@ export const CryptoDetailScreen: React.FC = () => {
             </Text>
           )}
 
-          {/* Info Section */}
           <View className="mt-6 bg-gray-800 rounded-lg p-4">
             <Text className="text-gray-400 text-sm mb-2">About Alerts</Text>
             <Text className="text-gray-300 text-sm leading-6">
