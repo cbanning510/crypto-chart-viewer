@@ -15,6 +15,7 @@ import { PriceDisplay } from "../components/PriceDisplay";
 import { SetAlertModal } from "../components/SetAlertModal";
 import { AlertItem } from "../components/AlertItem";
 import { Ionicons } from "@expo/vector-icons";
+import { TOP_10_CRYPTOS } from "../utils/constants";
 
 type RouteParams = {
   CryptoDetail: {
@@ -39,6 +40,11 @@ export const CryptoDetailScreen: React.FC = () => {
 
   const crypto = prices[cryptoId];
   const activeAlert = getActiveAlertForCrypto(cryptoId);
+
+  const cryptoInfo = TOP_10_CRYPTOS.find((c) => c.id === cryptoId) || {
+    name: crypto?.name || "",
+    symbol: crypto?.symbol || "",
+  };
 
   useEffect(() => {
     if (!crypto) {
@@ -84,8 +90,12 @@ export const CryptoDetailScreen: React.FC = () => {
         <View className="p-4">
           {/* Header */}
           <View className="mb-6">
-            <Text className="text-gray-400 text-sm mb-1">{crypto.symbol}</Text>
-            <Text className="text-white text-3xl font-bold">{crypto.name}</Text>
+            <Text className="text-gray-400 text-sm mb-1">
+              {cryptoInfo.symbol}
+            </Text>
+            <Text className="text-white text-3xl font-bold">
+              {cryptoInfo.name}
+            </Text>
           </View>
 
           {/* Price Display */}
@@ -125,7 +135,7 @@ export const CryptoDetailScreen: React.FC = () => {
           <View className="mt-6 bg-gray-800 rounded-lg p-4">
             <Text className="text-gray-400 text-sm mb-2">About Alerts</Text>
             <Text className="text-gray-300 text-sm leading-6">
-              Set a price alert to get notified when {crypto.symbol} reaches
+              Set a price alert to get notified when {cryptoInfo.symbol} reaches
               your target price. You'll receive a push notification when the
               condition is met.
             </Text>
@@ -137,8 +147,8 @@ export const CryptoDetailScreen: React.FC = () => {
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
         cryptoId={cryptoId}
-        cryptoName={crypto.name}
-        cryptoSymbol={crypto.symbol}
+        cryptoName={cryptoInfo.name}
+        cryptoSymbol={cryptoInfo.symbol}
         currentPrice={crypto.current_price}
         existingAlert={activeAlert}
       />

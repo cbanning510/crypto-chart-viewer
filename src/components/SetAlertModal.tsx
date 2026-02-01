@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal,
   View,
@@ -42,6 +42,13 @@ export const SetAlertModal: React.FC<SetAlertModalProps> = ({
 
   const addAlert = useAlertStore((state) => state.addAlert);
   const removeAlert = useAlertStore((state) => state.removeAlert);
+
+  useEffect(() => {
+    if (visible) {
+      setTargetPrice(existingAlert?.targetPrice.toString() || "");
+      setCondition(existingAlert?.condition || "above");
+    }
+  }, [visible, existingAlert, cryptoId]);
 
   const handleSave = async () => {
     const price = parseFloat(targetPrice);
@@ -157,7 +164,7 @@ export const SetAlertModal: React.FC<SetAlertModalProps> = ({
           </View>
 
           <View className="bg-gray-800 rounded-lg p-4 flex-row items-center mb-6">
-            <Text className="text-gray-400 text-lg mr-2">$</Text>
+            <Text className="text-gray-400 text-lg mt-1.5 mr-3">$</Text>
             <TextInput
               value={targetPrice}
               onChangeText={setTargetPrice}
